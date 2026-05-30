@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glória Modas — Moda feminina em Parauapebas, PA">
+    <title>Glória Modas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --rose:        #C66B7F;
+            --rose-light:  #E8D5DA;
+            --rose-subtle: #F7EDEF;
+            --navy:        #1C2B4A;
+            --ink:         #1A1A1A;
+            --muted:       #999999;
+            --white:       #FFFFFF;
+            --divider:     #F0E4E7;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--white);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0 24px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ─── Container principal ─────────────────── */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 56px 0 44px;
+        }
+
+        /* ─── Seção da marca ──────────────────────── */
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .logo {
+            width: 176px;
+            height: auto;
+            display: block;
+        }
+
+        .tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.18em;
+            color: var(--muted);
+            margin-top: 12px;
+            text-transform: uppercase;
+        }
+
+        /* ─── Divisor ornamental ──────────────────── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 32px 0 26px;
+            width: 100%;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 0.3s forwards;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--divider);
+        }
+
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .divider-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--rose-light);
+        }
+
+        .divider-dot.center {
+            width: 5px;
+            height: 5px;
+            background: var(--rose);
+            opacity: 0.45;
+        }
+
+        /* ─── Cards ───────────────────────────────── */
+        .cards {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 18px 17px 18px;
+            background: var(--white);
+            border: 1px solid var(--rose-light);
+            border-radius: 2px;
+            box-shadow: 0 2px 16px rgba(198, 107, 127, 0.06);
+            text-decoration: none;
+            color: inherit;
+            transition:
+                border-color 0.22s ease,
+                box-shadow   0.22s ease,
+                transform    0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            /* Staggered entry */
+            opacity: 0;
+        }
+
+        .card:nth-child(1) { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s  forwards; }
+        .card:nth-child(2) { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards; }
+        .card:nth-child(3) { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.64s forwards; }
+
+        .card:hover {
+            border-color: var(--rose);
+            box-shadow: 0 6px 28px rgba(198, 107, 127, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .card:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 12px rgba(198, 107, 127, 0.08);
+        }
+
+        /* Ícone */
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* Textos */
+        .card-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: 0.01em;
+        }
+
+        /* Chevron */
+        .card-chevron {
+            color: var(--rose);
+            font-size: 22px;
+            font-weight: 200;
+            line-height: 1;
+            flex-shrink: 0;
+            opacity: 0.7;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card:hover .card-chevron {
+            transform: translateX(3px);
+            opacity: 1;
+        }
+
+        /* ─── Banner ──────────────────────────────── */
+        .banner-link {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.76s forwards;
+        }
+
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 2px 16px rgba(198, 107, 127, 0.10);
+            transition: box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .banner-link:hover .banner {
+            box-shadow: 0 6px 28px rgba(198, 107, 127, 0.18);
+            transform: translateY(-2px);
+        }
+
+        /* ─── Footer ──────────────────────────────── */
+        .footer {
+            margin-top: 40px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--rose-light);
+            letter-spacing: 0.05em;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 0.9s forwards;
+        }
+
+        /* ─── Keyframes ───────────────────────────── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* ─── Responsivo ──────────────────────────── */
+        @media (max-width: 360px) {
+            .logo   { width: 152px; }
+            .container { padding: 44px 0 36px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Marca -->
+        <div class="brand">
+            <img src="Logo Agregador.png" alt="Glória Modas" class="logo">
+            <p class="tagline">Moda&nbsp;feminina</p>
+        </div>
+
+        <!-- Divisor -->
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-ornament">
+                <div class="divider-dot"></div>
+                <div class="divider-dot center"></div>
+                <div class="divider-dot"></div>
+            </div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+
+            <!-- WhatsApp -->
+            <a class="card"
+               href="https://wa.me/559492052161"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="Whatsapp.png" alt="WhatsApp" class="card-icon">
+                <div class="card-text">
+                    <div class="card-title">Comprar pelo WhatsApp</div>
+                </div>
+                <span class="card-chevron">›</span>
+            </a>
+
+            <!-- Loja Online -->
+            <a class="card"
+               href="https://gloria-modas-2.myshopify.com"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="Site.png" alt="Loja Online" class="card-icon">
+                <div class="card-text">
+                    <div class="card-title">Loja Online</div>
+                </div>
+                <span class="card-chevron">›</span>
+            </a>
+
+            <!-- Localização -->
+            <a class="card"
+               href="https://maps.google.com/?q=Rua+do+Com%C3%A9rcio+n20+Rio+Verde+Parauapebas+PA"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="Localização.png" alt="Nossa Loja" class="card-icon">
+                <div class="card-text">
+                    <div class="card-title">Nossa Loja</div>
+                    <div class="card-subtitle">Rua do Comércio, n°20 · Rio Verde, Parauapebas&nbsp;-&nbsp;PA</div>
+                </div>
+                <span class="card-chevron">›</span>
+            </a>
+
+        </div>
+
+        <!-- Banner -->
+        <a href="https://gloria-modas-2.myshopify.com" target="_blank" rel="noopener noreferrer" class="banner-link">
+            <img src="Banner.jpg" alt="Garanta já a sua peça" class="banner">
+        </a>
+
+        <!-- Footer -->
+        <p class="footer">© 2026 Glória Modas</p>
+
+    </div>
+</body>
+</html>
